@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 27</title>
+<script>try{const t=localStorage.getItem("p27-mode");if(t)document.documentElement.dataset.mode=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sleek, quiet, confident: a personal control centre.
+   IDEA: a mission-control console, where five projects orbit one core named 27.
+   PICTURE: concentric rings around a glowing "27" core with five linked nodes on the orbit.
+   COLOUR and TYPE: white / near-black grounds, warm ink #37352f, chocolate #5c4033 and tan #c19a82 glow; Manrope throughout.
+   LAYOUT: slim top bar with theme switch, hero with title left and orbit right, then a grid of glass cards. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121110);--panel:light-dark(rgba(255,255,255,.72),rgba(32,29,27,.72));--ink:light-dark(#37352f,#efe9e3);--mute:light-dark(#787774,#a39c94);
+--line:light-dark(#e9e6e2,#2e2a27);--brown:light-dark(#5c4033,#c19a82);--brown2:light-dark(#8c6b5a,#8c6b5a);--glow:light-dark(rgba(92,64,51,.14),rgba(193,154,130,.22));--soft:light-dark(#f7f5f2,#1b1917);--on:light-dark(#ffffff,#121110)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html:root[data-mode=light]{color-scheme:light!important}html:root[data-mode=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.025em}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--brown);box-shadow:0 0 0 4px var(--glow)}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--soft)}
+.seg button{font:600 14px "Manrope",sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed=true]{background:var(--brown);color:var(--on)}
+.seg svg{width:15px;height:15px}
+</style>
+<div class="bar"><div class="wrap">
+  <div class="brand"><i aria-hidden="true"></i>Project 27</div>
+  <div class="seg" role="group" aria-label="Colour mode">
+    <button type="button" data-th="light" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Light</button>
+    <button type="button" data-th="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>Dark</button>
+    <button type="button" data-th="" aria-pressed="false">Auto</button>
+  </div>
+</div></div>
+
+<style>
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 50%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 50%,#000 0%,transparent 70%);opacity:.7;pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--brown);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--brown);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--glow)}}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:18px 0 0}
+.hero h1 span{display:block;color:var(--brown)}
+.lead{color:var(--mute);max-width:48ch;margin:18px 0 26px;font-size:17px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--brown);color:var(--on);text-decoration:none;font-weight:700;border-radius:12px;padding:0 20px;min-height:48px}
+.cta:hover{filter:brightness(1.08)}
+.orbit{position:relative;aspect-ratio:1;width:min(100%,460px);justify-self:center}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke:var(--line);stroke-width:1}
+.ring.d{stroke:var(--brown);stroke-opacity:.35;stroke-dasharray:2 7}
+.spin{transform-origin:50% 50%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--brown2),var(--brown) 70%);box-shadow:0 0 0 10px var(--glow),0 24px 60px -18px var(--brown);color:#f6efe9;font:800 clamp(40px,7vw,66px)/1 "Manrope",sans-serif;letter-spacing:-.05em}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
+.node b{width:clamp(38px,5vw,48px);aspect-ratio:1;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s,transform .2s,box-shadow .2s}
+.node b i{width:10px;height:10px;border-radius:50%;background:var(--brown)}
+.node:hover b{border-color:var(--brown);transform:scale(1.08);box-shadow:0 0 0 6px var(--glow)}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.orbit{width:min(100%,360px)}}
+</style>
+<header class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <span class="status"><i aria-hidden="true"></i>5 projects active</span>
+      <h1>Welcome to <span>Project 27</span></h1>
+      <p class="lead">Everything for the year ahead in one place: two languages to learn, a plan to look and feel your best, a path into finance, and a study hub for your MSc and mythology.</p>
+      <a class="cta" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="orbit" aria-label="Project map">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <circle class="ring" cx="200" cy="200" r="190"/>
+        <g class="spin"><circle class="ring d" cx="200" cy="200" r="150"/></g>
+        <circle class="ring" cx="200" cy="200" r="110"/>
+      </svg>
+      <div class="core" aria-hidden="true">27</div>
+      <a class="node" style="left:50%;top:12.5%" href="https://claude.ai/artifact/79PeL15HfLSUyGVRpePHVC"><b><i></i></b>Deutsch</a>
+      <a class="node" style="left:85.7%;top:38.4%" href="https://claude.ai/artifact/1VyKCTtrGeA8kRGMRDqgHf"><b><i></i></b>Svenska</a>
+      <a class="node" style="left:72%;top:80.3%" href="https://claude.ai/artifact/CpLZq5GgQV8zQ91AfxMo4m"><b><i></i></b>Glow Up</a>
+      <a class="node" style="left:28%;top:80.3%" href="https://finance-desk-rae.nimblevine20.chatgpt.site/"><b><i></i></b>Finance</a>
+      <a class="node" style="left:14.3%;top:38.4%" href="https://knowledge-bank.nimblevine20.chatgpt.site/"><b><i></i></b>Knowledge</a>
+    </div>
+  </div>
+</header>
+
+<style>
+#projects{scroll-margin-top:64px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.head h2{font-size:clamp(28px,3.6vw,36px)}
+.head p{color:var(--mute);margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,var(--soft),var(--bg) 60%);text-decoration:none;color:inherit;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card::after{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:var(--brown);transform:translateY(-4px);box-shadow:0 22px 44px -30px var(--brown)}
+.card:hover::after{opacity:1}
+.top{display:flex;justify-content:space-between;align-items:center}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brown);color:var(--on)}
+.ic svg{width:22px;height:22px}
+.arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--brown);transition:background .25s,color .25s,transform .25s}
+.card:hover .arrow{background:var(--brown);color:var(--on);transform:rotate(-45deg)}
+.card h3{font-size:22px;letter-spacing:-.02em}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:6px 0 0;list-style:none}
+.tags li{font-size:13px;font-weight:600;color:var(--brown);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.where{font-size:13px;color:var(--mute)}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 40px}
+</style>
+<main class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Projects</h2><p>Select a card to open the project.</p></div>
+    <div class="cards">
+      <a class="card" href="https://claude.ai/artifact/79PeL15HfLSUyGVRpePHVC">
+        <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/></svg></span><span class="arrow" aria-hidden="true">→</span></div>
+        <h3>das Deutschtraining</h3>
+        <p>A study primer for the 100 most useful words in standard German. Work through flashcards, grade how well you know each word, and track it from new to mastered, then hear every word spoken in real video clips.</p>
+        <ul class="tags"><li>German</li><li>Flashcards</li><li>Video clips</li></ul>
+      </a>
+      <a class="card" href="https://claude.ai/artifact/1VyKCTtrGeA8kRGMRDqgHf">
+        <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="arrow" aria-hidden="true">→</span></div>
+        <h3>Svenskövning</h3>
+        <p>Your Swedish learning hub for the 100 core words. Flip ruled index cards, take quizzes, practise saying each word aloud with native audio, follow short dialogues, and watch your progress bar fill up.</p>
+        <ul class="tags"><li>Swedish</li><li>Quizzes</li><li>Audio and dialogues</li></ul>
+      </a>
+      <a class="card" href="https://claude.ai/artifact/CpLZq5GgQV8zQ91AfxMo4m">
+        <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></span><span class="arrow" aria-hidden="true">→</span></div>
+        <h3>Project Glow Up</h3>
+        <p>A private operating file for looks, skin, hair, body and persona. Tick off today's checklist, follow the plan, keep notes on wardrobe and research, and log how things are going over time.</p>
+        <ul class="tags"><li>Daily checklist</li><li>Skin, hair, body</li><li>Wardrobe and log</li></ul>
+      </a>
+      <a class="card" href="https://finance-desk-rae.nimblevine20.chatgpt.site/">
+        <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span class="arrow" aria-hidden="true">→</span></div>
+        <h3>Finance Desk</h3>
+        <p>Your private plan for a career in finance, with a daily checklist, an opportunities tracker, CV reviews, application packs, interview preparation, follow-up dates, research notes and a progress log.</p>
+        <ul class="tags"><li>Career</li><li>Applications</li><li>Interview prep</li></ul>
+      </a>
+      <a class="card" href="https://knowledge-bank.nimblevine20.chatgpt.site/">
+        <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12.5V17c3 2 7 2 10 0v-4.5"/></svg></span><span class="arrow" aria-hidden="true">→</span></div>
+        <h3>Knowledge Bank</h3>
+        <p>Your private study hub for Banking and Finance MSc and mythology, with a daily checklist, an editable timetable, revision plans, a library of full legends, research notes, and a progress journal.</p>
+        <ul class="tags"><li>MSc study</li><li>Mythology</li><li>Timetable and revision</li></ul>
+      </a>
+    </div>
+  </div>
+</main>
+<footer>Project 27</footer>
+
+<script>
+{
+  const root=document.documentElement;
+  const btns=[...document.querySelectorAll('.seg button')];
+  const mark=()=>{const t=root.dataset.mode||'';btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===t)))};
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    const t=b.dataset.th;
+    if(t)root.dataset.mode=t;else delete root.dataset.mode;
+    try{t?localStorage.setItem('p27-mode',t):localStorage.removeItem('p27-mode')}catch(e){}
+    mark();
+  }));
+  new MutationObserver(mark).observe(root,{attributes:true,attributeFilter:['data-mode']});
+  mark();
+}
+</script>
+</body>
+</html>
