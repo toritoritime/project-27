@@ -60,6 +60,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offs
 .lead{color:var(--mute);max-width:48ch;margin:18px 0 26px;font-size:17px}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--brown);color:var(--on);text-decoration:none;font-weight:700;border-radius:12px;padding:0 20px;min-height:48px}
 .cta:hover{filter:brightness(1.08)}
+.cta.ghost{background:transparent;color:var(--brown);border:1px solid var(--line)}
 .orbit{position:relative;aspect-ratio:1;width:min(100%,460px);justify-self:center}
 .orbit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ring{fill:none;stroke:var(--line);stroke-width:1}
@@ -79,7 +80,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offs
       <span class="status"><i aria-hidden="true"></i>8 projects active</span>
       <h1>Welcome to <span>Project 27</span></h1>
       <p class="lead">Everything for the year ahead in one place: four languages to learn, a plan to look and feel your best, a path into finance, a handle on your money, and a study hub for your MSc and mythology.</p>
-      <a class="cta" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="cta" href="#projects">View projects <span aria-hidden="true">↓</span></a><a class="cta ghost" href="#today">Today’s list</a></div>
     </div>
     <div class="orbit" aria-label="Project map">
       <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -99,6 +100,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offs
     </div>
   </div>
 </header>
+
 
 <style>
 #projects{scroll-margin-top:64px}
@@ -122,7 +124,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offs
 .where{font-size:13px;color:var(--mute)}
 footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 40px}
 </style>
-<main class="band" id="projects">
+<main class="band" id="projects" style="border-bottom:1px solid var(--line)">
   <div class="wrap">
     <div class="head"><h2>Projects</h2><p>Select a card to open the project.</p></div>
     <div class="cards">
@@ -177,6 +179,73 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 40px}
     </div>
   </div>
 </main>
+<style>
+#today{scroll-margin-top:64px;border-bottom:1px solid var(--line)}
+.thead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.thead h2{font-size:clamp(28px,3.6vw,36px)}
+.thead p{color:var(--mute);margin:6px 0 0}
+.dnav{display:flex;align-items:center;gap:6px}
+.dnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;font:700 18px "Manrope",sans-serif}
+.dnav button.tdy{width:auto;padding:0 14px;font-size:14px}
+.tgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+.sum{position:sticky;top:76px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--soft),var(--bg) 70%)}
+.ringw{position:relative;width:150px;height:150px;margin:4px auto 12px}
+.ringw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringw .bg{fill:none;stroke:var(--line);stroke-width:10}
+.ringw .fg{fill:none;stroke:var(--brown);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .5s}
+.ringw b{position:absolute;inset:0;display:grid;place-items:center;font:800 34px/1 "Manrope",sans-serif;letter-spacing:-.03em}
+.ringw small{position:absolute;left:0;right:0;bottom:38px;text-align:center;color:var(--mute);font-size:13px}
+.srcs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.srcs li{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.srcs span{color:var(--mute)}
+.theme{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+.save{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.blocks{display:grid;gap:14px}
+.blk{border:1px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden}
+.bh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+.bh h3{font-size:17px;letter-spacing:-.01em;margin:0}
+.bh .tag{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.bh a{color:var(--brown);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.bh .dotc{width:9px;height:9px;border-radius:50%;background:var(--brown);flex:none}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 18px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--brown);cursor:pointer}
+.row label{cursor:pointer;display:block}
+.row .t{font-weight:700}
+.row .tm{display:inline-block;min-width:96px;font-variant-numeric:tabular-nums;color:var(--brown);font-weight:700;white-space:nowrap;margin-right:6px}
+.row .w{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.row.done .t{text-decoration:line-through;color:var(--mute)}
+.row details{margin-top:6px}
+.row summary{cursor:pointer;color:var(--brown);font-size:14px;font-weight:600;min-height:28px}
+.row ol{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mute);display:grid;gap:3px}
+.row .late{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:#fff;background:#9a3b2a;border-radius:999px;padding:1px 8px}
+.row .late.urg{background:var(--brown)}
+.chip{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:var(--brown);border:1px solid var(--line);border-radius:999px;padding:1px 8px;text-decoration:none;vertical-align:1px}
+.sg{display:inline-block;margin-left:6px;font-size:12px;color:var(--mute)}
+.grp{padding:10px 18px 4px;font-size:13px;font-weight:700;color:var(--brown);border-top:1px solid var(--line)}
+.empty{padding:14px 18px;color:var(--mute);font-size:14px}
+.snap{color:var(--mute);font-size:13px;margin:16px 0 0}
+@media(max-width:820px){.tgrid{grid-template-columns:minmax(0,1fr)}.sum{position:static}.row .tm{display:block;min-width:0}}
+@media(max-width:600px){.bh .tag{display:none}.bh a{margin-left:auto}}
+</style>
+<section class="band" id="today">
+  <div class="wrap">
+    <div class="thead">
+      <div><h2>Today’s list</h2><p id="tdate">Your day in time order, from Knowledge Bank, Finance Desk and Project Glow Up.</p></div>
+      <div class="dnav"><button type="button" id="dPrev" aria-label="Previous day">‹</button><button type="button" class="tdy" id="dNow">Today</button><button type="button" id="dNext" aria-label="Next day">›</button></div>
+    </div>
+    <div class="tgrid">
+      <aside class="sum">
+        <div class="ringw"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><b id="ringPct">0%</b><small id="ringN">0 of 0</small></div>
+        <ul class="srcs" id="srcs"></ul>
+        <p class="theme" id="theme"></p>
+        <p class="save" id="saveNote">Ticks are saved in this browser.</p>
+      </aside>
+      <div class="blocks" id="blocks"></div>
+    </div>
+    <p class="snap" id="snapNote">Built on 14 December 2026 from the schedules, routines and follow-up dates saved in each page. Items marked “Suggested time” have no fixed time in their page, so they’re placed in a free slot. Changes you make in those pages later won’t appear here until this list is rebuilt.</p>
+  </div>
+</section>
 <footer>Project 27</footer>
 
 <script>
@@ -192,6 +261,237 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 40px}
   }));
   new MutationObserver(mark).observe(root,{attributes:true,attributeFilter:['data-mode']});
   mark();
+}
+</script>
+<script>
+{
+const KB='https://claude.ai/artifact/6Svg5T3UY9tusL6wYM3P1g',GU='https://claude.ai/artifact/CpLZq5GgQV8zQ91AfxMo4m',FD='https://claude.ai/artifact/Qe6m51TLNH21iDEiUESkwP';
+const L=s=>s.trim().split('\n').map(x=>x.trim()).filter(Boolean);
+/* ---- Knowledge Bank language plan (weekday 0 = Monday) ---- */
+const SV_LONG=L(`08:00–08:05 · Warm-up — One Stories dialogue, scored.
+08:05–08:35 · Free speaking, recorded — Phone recording. Talk about your day or plans and note every phrase you couldn’t say.
+08:35–08:40 · Break
+08:40–09:05 · Flashcards, part 1: due reviews — Your own deck; the Learn tab for review.
+09:05–09:10 · Break
+09:10–09:30 · Flashcards, part 2: 30 new words — Your own deck.
+09:30–09:40 · Shadowing and pronunciation — Hear tab or the Say it drill.
+09:40–09:55 · Long break
+09:55–10:25 · Conversation — A native speaker most days; otherwise listen to a short clip and retell it.
+10:25–10:30 · Break
+10:30–10:50 · Content you enjoy — Pull useful phrases into the deck.
+10:50–11:00 · Translation and grammar gaps — Your own thoughts, translated, then said aloud.`);
+const SV_TERM=L(`08:00–08:05 · Warm-up — One Stories dialogue: record line by line, check the score.
+08:05–08:30 · Free speaking, recorded — Talk about your day, course or plans. Note every phrase you couldn’t say.
+08:30–08:35 · Break
+08:35–09:00 · Flashcards, part 1: due reviews — Learn tab until all 100 are in, then your own deck.
+09:00–09:05 · Break
+09:05–09:20 · Flashcards, part 2: 20 new words — Your own deck: frequency list plus your phrases.
+09:20–09:30 · Shadowing — Hear tab (Athina), 0.8× then 1×, or the Say it drill.
+09:30–09:35 · Break
+09:35–09:45 · Fill one gap — Translate 2–3 of your own thoughts, or one grammar point you got stuck on. Say them aloud.`);
+const SV_TWKND=last=>L(`08:00–08:05 · Warm-up — One Stories dialogue, scored.
+08:05–08:30 · Free speaking, recorded — Talk about your day, course or plans. Note every phrase you couldn’t say.
+08:30–08:35 · Break
+08:35–09:00 · Flashcards, part 1: due reviews — Your own deck and the page’s due cards.
+09:00–09:05 · Break
+09:05–09:25 · Flashcards, part 2: 25 new words — Your own deck: frequency list plus your phrases.
+09:25–09:35 · Shadowing — Hear tab.
+09:35–09:40 · Break
+09:40–09:50 · Fill one gap — Translation or one grammar point.
+09:50–10:00 · Long break`).concat([last]);
+const FR_LONG=L(`13:30–13:35 · Phrase cards — Due cards and up to 5 new phrases.
+13:35–13:55 · Listening — A longer piece: a podcast episode or part of a series. Shadow 1–2 minutes of it at the end.
+13:55–14:00 · Break
+14:00–14:25 · Conversation — A native speaker (italki or Tandem) every Sunday, and on at least 2 French days a week in holidays. Other days: speak alone on a topic, recorded.
+14:25–14:30 · Break
+14:30–14:40 · Pronunciation — Read a short article aloud, record it, compare with native audio, and redo the hard sentences.`);
+const ES_LONG=L(`13:30–13:45 · Flashcards — Due reviews, then 15 new words or phrases.
+13:45–14:05 · Listening — A longer beginner video or podcast. Shadow 1–2 minutes of it at the end.
+14:05–14:10 · Break
+14:10–14:30 · Speaking — Speak alone on a topic, recorded. From February, one weekend slot a week becomes a tutor conversation (italki or Tandem).
+14:30–14:35 · Break
+14:35–14:40 · Glue words or one grammar point — Learn it, then write and say three sentences that use it.`);
+const FR_SHORT=L(`13:30–13:42 · Listening — A 3–5 minute native clip (YouTube, news, podcast). Once with no subtitles, once with French subtitles, then replay what you missed.
+13:42–13:47 · Break
+13:47–14:00 · Retell, recorded — Retell the clip aloud for about 5 minutes, using its phrases. Listen back, fix 2–3 things, record again.
+14:00–14:05 · Phrase cards — Review due cards and add up to 5 phrases from the clip.`);
+const ES_SHORT=L(`13:30–13:42 · Flashcards — Due reviews, then 10 new words or phrases from a frequency list, learned in example sentences.
+13:42–13:47 · Break
+13:47–14:00 · Speaking, recorded — Talk about your day with the words you have. Note what you couldn’t say and add it to the deck.
+14:00–14:05 · Listening — A short beginner clip (comprehensible-input videos work well). Shadow one or two sentences.`);
+const RF=lang=>`18:30–18:40 · ${lang} flashcards — Due reviews only, no new cards. Keeps both Romance decks reviewed every day.`;
+const DE_LONG=lang=>[RF(lang)].concat(L(`18:40–18:45 · Warm-up — One dialogue in the Dialogues tab, scored.
+18:45–19:15 · Free speaking, recorded — Phone recording. Talk about your day or plans and note every phrase you couldn’t say.
+19:15–19:20 · Break
+19:20–19:45 · Flashcards, part 1: due reviews — Your own deck; the Study tab for review.
+19:45–19:50 · Break
+19:50–20:10 · Flashcards, part 2: 30 new words — Your own deck.
+20:10–20:20 · Shadowing and pronunciation — Hear tab.
+20:20–20:35 · Long break
+20:35–21:05 · Conversation — A native speaker most days; otherwise listen to a short clip and retell it.
+21:05–21:10 · Break
+21:10–21:30 · Content you enjoy — Pull useful phrases into the deck.
+21:30–21:40 · Translation and grammar gaps — Your own thoughts, translated, then said aloud.`));
+const DE_TERM=lang=>[RF(lang)].concat(L(`18:40–18:45 · Warm-up — One dialogue in the Dialogues tab: record, check the score.
+18:45–19:10 · Free speaking, recorded — Talk about your day, course or plans, on your phone. Note every phrase you couldn’t say.
+19:10–19:15 · Break
+19:15–19:40 · Flashcards, part 1: due reviews — Study tab until all 100 are in, then your own deck.
+19:40–19:45 · Break
+19:45–20:00 · Flashcards, part 2: 20 new words — Your own deck: frequency list plus your phrases.
+20:00–20:10 · Shadowing — Hear tab, alternating Carolin and Auguste.
+20:10–20:15 · Break
+20:15–20:25 · Fill one gap — Translate 2–3 of your own thoughts, or one grammar point you got stuck on. Say them aloud.`));
+const DE_TWKND=(lang,last)=>[RF(lang)].concat(L(`18:40–18:45 · Warm-up — One dialogue in the Dialogues tab, scored.
+18:45–19:10 · Free speaking, recorded — Talk about your day, course or plans. Note every phrase you couldn’t say.
+19:10–19:15 · Break
+19:15–19:40 · Flashcards, part 1: due reviews — Your own deck and the page’s due cards.
+19:40–19:45 · Break
+19:45–20:05 · Flashcards, part 2: 25 new words — Your own deck: frequency list plus your phrases.
+20:05–20:15 · Shadowing — Hear tab.
+20:15–20:20 · Break
+20:20–20:30 · Fill one gap — Translation or one grammar point.
+20:30–20:40 · Long break`),[last]);
+const CK_SV='Swedish weekly check (10 min, Sunday): re-record last week’s topic and compare. Take the Quiz tab, then rescore one Stories dialogue against last week’s score. Write down the 3 mistakes that keep coming back.';
+const CK_FR='French weekly check (10 min, Sunday): replay a clip from early in the week without subtitles and note how much more you follow. Write down the 3 mistakes that keep coming back.';
+const CK_ES='Spanish weekly check (10 min, Sunday): re-record Tuesday’s speaking topic and count the words you now have that you lacked then. Write down the 3 mistakes that keep coming back.';
+const CK_DE='German weekly check (10 min, Sunday): re-record last week’s topic and compare. Rescore one dialogue in the Dialogues tab, then filter the word list by Learning and redo the shaky ones. Write down the 3 mistakes that keep coming back.';
+function langPlan(d,wd){
+  if(d<'2026-12-14')return [];
+  const term=d>='2027-01-26'&&d<='2027-04-30',sun=wd===6,out=[];
+  const romLang=wd%2===0?'French':'Spanish',flashLang=wd%2===0?'Spanish':'French';
+  if(!term){
+    out.push({id:'sv',tm:'08:00–11:00',t:'Swedish',steps:SV_LONG.concat(sun?[CK_SV]:[])});
+    out.push({id:'ro',tm:'13:30–14:40',t:romLang,steps:(romLang==='French'?FR_LONG:ES_LONG).concat(sun?[CK_FR]:[])});
+    out.push({id:'de',tm:'18:30–21:40',t:flashLang+' flashcards, then German',steps:DE_LONG(flashLang).concat(sun?[CK_ES,CK_DE]:[])});
+  }else{
+    const wknd=wd>=5;
+    out.push({id:'sv',tm:wknd?'08:00–10:25':'08:00–09:45',t:'Swedish',steps:wknd?SV_TWKND(sun?'10:00–10:25 · Content you enjoy — Then summarise it aloud and do the weekly check. Add useful phrases to your deck.':'10:00–10:25 · Conversation — A native speaker on italki or Tandem. Add useful phrases to your deck.').concat(sun?[CK_SV]:[]):SV_TERM});
+    out.push({id:'ro',tm:wknd?'13:30–14:40':'13:30–14:05',t:romLang,steps:wknd?(romLang==='French'?FR_LONG.concat(sun?[CK_FR]:[]):ES_LONG):(romLang==='French'?FR_SHORT:ES_SHORT)});
+    out.push({id:'de',tm:wknd?'18:30–21:05':'18:30–20:25',t:flashLang+' flashcards, then German',steps:wknd?DE_TWKND(flashLang,sun?'20:40–21:05 · Content you enjoy — Then summarise it aloud and do the weekly check. Add useful phrases to your deck.':'20:40–21:05 · Conversation — A native speaker on italki or Tandem. Add useful phrases to your deck.').concat(sun?[CK_ES,CK_DE]:[]):DE_TERM(flashLang)});
+  }
+  return out;
+}
+/* ---- Project Glow Up daily routine ---- */
+const CHECK=[
+ ['Morning',[['am_shower','Shower: lukewarm, gentle body wash','Satin-lined shower cap over your hair. Hair is washed on Sundays only'],['am_body','Body cream or oil on damp skin','Vanilla-amber, your signature body scent'],['am_cleanse','Water or gentle foam cleanse',''],['am_tone','Hydrating toner, 1–3 pats',''],['am_serum','Niacinamide or propolis serum + eye cream',''],['am_active','Agreed morning active','Only the one your clinician or pharmacist agreed'],['am_moist','Moisturise',''],['am_spf','Tinted SPF 30+','Non-negotiable with hydroquinone'],['am_hair','Hair: rods out, separate with fingers, deep side part','1 drop of serum on your palms, smoothed over. No comb through dry roots'],['am_look','One sexy element, one imperfect element','Wardrobe rules 1 and 3'],['am_scent','Vanilla/amber scent',''],['am_teeth','Teeth: brush 2 min, spit don’t rinse, tongue scrape','Water swish after coffee or tea']]],
+ ['Through the day',[['d_pause','Two-second pause before personal answers','“Does this improve the story?”'],['d_slow','Slow down: enter, pause, scan, smile',''],['d_compl','Compliments: “That’s very kind.” and move on',''],['d_note','Wrote something in the notebook',''],['d_career','Study or career block done','Competent first. Exams are part of the plan.'],['d_faith','Prayer or reflection',''],['d_quiz','Daily Rae quiz','Persona tab'],['d_move','Training or movement','Log it in Glow Up']]],
+ ['Evening',[['pm_remove','Double cleanse: balm or oil, then foam','The step that properly removes SPF'],['pm_tone','Hydrating toner after the prescription',''],['pm_rx','Prescribed treatment applied as directed',''],['pm_moist','Moisturise',''],['pm_hair','Hair: feel the ends. If dry: mist ends, pea of Mielle, 1–2 drops serum','Ends only. Skip if they feel soft. No mousse between wash days'],['pm_hset','Hair: refresh the set','Wrap the sides flat, 3–4 jumbo rods at the crown for lift, ends rolled under. Full re-set only every 2–3 nights'],['pm_hbon','Hair: satin bonnet or scarf over the set','Satin pillowcase as back-up'],['pm_teeth','Floss, brush 2 min, lip mask','Nothing but water after brushing'],['pm_phone','Phone away','']]]];
+const WEEK=['Disappear. Family, food, film, laundry, beauty.','Career. Private.','Work. Quiet evening.','Social.','Finance, networking, social.','Shabbat: candles and Friday dinner.','Polo, country, social. Night out after.'];
+function extrasFor(d,dw){
+ const keto=d<='2027-01-10';
+ if(d==='2026-12-14')return['Hair wash day (first reset)',[
+  ['x_buy','Buy: ketoconazole 2% shampoo, leave-in, TRESemmé Heat Defence, plastic caps','Mielle Pomegranate & Honey or Cantu Leave-In Repair Cream. Frizz Ease serum if not packed'],
+  ['x_gp','Book the GP: thinning band, acne, hormone and PCOS check','Bring the videos. Ask for dermatology, ferritin, vitamin D and thyroid'],
+  ['x_pre','Pre-wash: Braid Twist Remover + coconut oil on the lengths only','6 sections, finger-detangle ends first, 20–30 min under a cap'],
+  ['x_keto','Ketoconazole on the scalp only, full contact time, rinse','Usually 3–5 minutes. Fingertips, not nails'],
+  ['x_clar','As I Am Curl Clarity on the scalp, lather down the lengths','Clears two weeks of mousse and build-up'],
+  ['x_dc','MegaGrowth Deep Conditioner, plastic cap 20 min, detangle, rinse','If hair feels harder after, switch to Humecto'],
+  ['x_gloss','Glaze Supergloss on the lengths, rinse',''],
+  ['x_leave','Leave-in, then heat protectant, lengths only',''],
+  ['x_dry','Blow-dry the roots only, medium heat, nozzle down','Not on the thin band or the hairline'],
+  ['x_set','Damp set: part away from the band, jumbo rods back at the crown, ends rolled under',''],
+  ['x_sdry','Scalp fully dry before bed: cool setting on the scalp only',''],
+  ['x_photo','Baseline: photos of the parting, ends and hairline. Stretched length in the Log','Same light every time']]];
+ if(dw===0&&d>'2026-12-14')return['Hair wash day',[
+  ['x_pre','Pre-wash: Braid Twist Remover + coconut oil on the lengths only','20–30 min'],
+  ...(keto?[['x_keto','Ketoconazole on the scalp only, full contact time, rinse','Twice a week until about 10 Jan, or as the label says']]:[]),
+  ['x_sham','Noughty on the scalp, lather down the lengths','As I Am Curl Clarity instead every 4th week'],
+  ['x_dc','Deep conditioner, plastic cap 20 min, detangle, rinse','Humecto once you have it'],
+  ['x_gloss','Glaze Supergloss on the lengths, rinse',''],
+  ['x_leave','Leave-in, then heat protectant, lengths only',''],
+  ['x_dry','Blow-dry the roots only, away from the thin band',''],
+  ['x_set','Damp set: jumbo rods at the crown, ends under',''],
+  ['x_sdry','Scalp fully dry before bed',''],
+  ['x_photo','Weekly parting photo, same light',''],
+  ['x_linen','Wash bonnet, scarf, pillowcase, comb and rods','']]];
+ if(keto&&dw===3&&d>'2026-12-14')return['Midweek scalp wash',[
+  ['x_keto','Ketoconazole on the scalp only, full contact time, rinse','Lengths protected with a little conditioner first'],
+  ['x_cond','Light conditioner on the ends, rinse',''],
+  ['x_sdry','Scalp fully dry (cool setting), then refresh the set','']]];
+ return null;
+}
+/* ---- Finance Desk follow-up reviews (stay on the list until ticked) ---- */
+const FDX=[
+ {id:'fd_gs_sthlm',from:'2026-12-09',tm:'10:00',t:'Goldman Sachs Stockholm: check for Janine Glasenberg’s reply',w:'You contacted her on LinkedIn on 2 Dec. If the message was delivered and is still unanswered, at most one short nudge. This covers all your Goldman applications: no separate approach for Frankfurt or Tel Aviv.'},
+ {id:'fd_fidelio',from:'2026-12-09',tm:'09:00',t:'Fidelio Capital: check for David Axelsson’s reply',w:'You emailed him on 2 Dec. Check spam and out-of-office first. If there’s still no reply, one brief nudge in the same email thread only.'},
+ {id:'fd_gs_tlv',from:'2026-12-15',tm:'08:00',t:'Goldman Sachs Tel Aviv: check portal status',w:'10:00 Israel time. Two weeks after you applied on 1 Dec. Portal check only, no separate outreach while the Janine contact is open.'},
+ {id:'fd_gres',from:'2026-12-18',tm:'10:00',t:'G-Research Quant Research Internship: review acknowledgement and portal',w:'Two weeks after you applied on 4 Dec. Check for any test invitation. No chase yet; a status email only after 3–4 weeks, if allowed.'}];
+const COURSE={id:'kb_fi5308',t:'FI5308 Banks, the economy and society · Week 1, session 1',w:'From savers and borrowers to intermediation. Next unfinished session in Knowledge Bank.'};
+/* ---- state and storage ---- */
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const todayStr=()=>ymd(new Date());
+let day=todayStr(),ticks={},open={},doc=null;
+const LS='p27-today';
+const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}};
+const saveLocal=a=>{try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}};
+let all=loadLocal();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function key(id,dated){return dated?id:day+'|'+id}
+function isDone(k){return !!all[k]}
+let saveT;
+function prune(){const cut=new Date();cut.setDate(cut.getDate()-60);const c=ymd(cut);for(const k of Object.keys(all)){const d=k.includes('|')?k.split('|')[0]:all[k];if(typeof d==='string'&&d<c)delete all[k]}}
+function persist(){prune();saveLocal(all);clearTimeout(saveT);saveT=setTimeout(async()=>{if(!doc)return;try{await doc.set({ticks:all,updatedAt:new Date().toISOString()});$('saveNote').textContent='Ticks saved to your account.'}catch(e){$('saveNote').textContent='Couldn’t save to your account just now; kept in this browser.'}},500)}
+function row(k,tm,t,w,steps,late,x){x=x||{};
+  const done=isDone(k),sid='c'+k.replace(/[^a-z0-9]/gi,'_');
+  return `<div class="row${done?' done':''}"><input type="checkbox" id="${sid}" data-k="${esc(k)}"${done?' checked':''}><div><label for="${sid}">${tm?`<span class="tm">${esc(tm)}</span>`:''}<span class="t">${esc(t)}</span>${late?'<span class="late">Overdue</span>':''}${x.urgent?'<span class="late urg">Urgent</span>':''}<a class="chip" href="${SRC[x.src][1]}">${SRC[x.src][0]}</a>${x.sug?'<span class="sg">Suggested time</span>':''}${w?`<span class="w">${esc(w)}</span>`:''}</label>${steps&&steps.length?`<details data-open="${esc(k)}"${open[k]?' open':''}><summary>Show the ${steps.length} steps</summary><ol>${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`:''}</div></div>`;
+}
+const SRC={kb:['Knowledge Bank',KB],fd:['Finance Desk',FD],gu:['Glow Up',GU]};
+let compiled={},dbRef=null,compiledAt={};
+function fromCompiled(list){return list.filter(x=>x&&x.id&&x.t&&x.tm).map(x=>({src:['kb','fd','gu'].includes(x.src)?x.src:'gu',k:x.carry?String(x.id):key(String(x.id)),tm:String(x.tm),t:String(x.t),w:x.w?String(x.w):'',steps:Array.isArray(x.steps)?x.steps.map(String):null,urgent:!!x.urgent,late:!!x.late&&!(x.carry&&all[x.id]),sug:!!x.sug})).filter(x=>!x.k.includes('|')||true).sort((a,b)=>a.tm.slice(0,5).localeCompare(b.tm.slice(0,5)))}
+async function loadCompiled(d){if(!dbRef||d in compiled)return;try{const sn=await dbRef.doc('compiled/'+d).get();if(sn.exists){const v=sn.data()||{};compiled[d]=Array.isArray(v.items)?v.items:null;compiledAt[d]=v.compiledAt||''}else compiled[d]=null}catch(e){}}
+function itemsFor(js,wd){
+  if(compiled[day])return fromCompiled(compiled[day]);
+  const it=[],lp=langPlan(day,wd),showD=(id,from)=>from<=day&&(!all[id]||all[id]===day);
+  const add=(src,k,tm,t,w,steps,o)=>it.push({src,k,tm,t,w,steps,...(o||{})});
+  add('gu',key('gu_shower'),'07:30','Shower','Lukewarm, gentle body wash, satin cap over your hair. Body cream or oil after.',null,{sug:true});
+  add('gu',key('gu_am_skin'),'07:45','Morning skincare','Finish with tinted SPF 30+.',null,{sug:true});
+  lp.forEach(x=>add('kb',key('lang_'+x.id),x.tm,x.t,'',x.steps));
+  FDX.filter(x=>showD(x.id,x.from)).forEach(x=>add('fd',x.id,x.tm,x.t,x.w,null,{late:x.from<day&&!all[x.id]}));
+  if(day==='2026-12-14'){
+    add('gu',key('gu_x_gp'),'11:00','Book the GP: thinning band, acne, hormone and PCOS check','Bring the videos. Ask for dermatology, ferritin, vitamin D and thyroid.',null,{urgent:true,sug:true});
+    add('gu',key('gu_x_buy'),'11:10','Buy hair-wash products','Ketoconazole 2% shampoo, leave-in, TRESemmé Heat Defence, plastic caps.',null,{urgent:true,sug:true});
+  }
+  add('fd',key('fd_review'),'11:30','Daily review: move one application forward','About 15 minutes. Check deadlines and follow-ups, then progress one application.',null,{sug:true});
+  if(showD(COURSE.id,'2026-12-14'))add('kb',COURSE.id,'12:00',COURSE.t,COURSE.w,null,{sug:true});
+  const ex=extrasFor(day,js);
+  if(ex)add('gu',key('gu_hair'),'15:00',ex[0].replace(' (first reset)',''),day==='2026-12-14'?'First reset. Scalp fully dry before bed.':'Scalp fully dry before bed.',ex[1].filter(([id])=>id!=='x_gp'&&id!=='x_buy').map(([,t,w])=>t+(w?' — '+w:'')),{urgent:true,sug:true});
+  add('gu',key('gu_pm_skin'),'21:45','Evening skincare','Double cleanse to remove SPF, then your prescribed treatment as directed.',null,{sug:true});
+  return it.sort((x,y)=>x.tm.slice(0,5).localeCompare(y.tm.slice(0,5)));
+}
+function render(){
+  const d=parse(day),js=d.getDay(),wd=(js+6)%7,isToday=day===todayStr();
+  $('tdate').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(isToday?' · today':'');
+  $('dNow').disabled=isToday;
+  const it=itemsFor(js,wd),count={kb:[0,0],gu:[0,0],fd:[0,0]};let dn=0;
+  it.forEach(x=>{count[x.src][0]++;if(isDone(x.k)){dn++;count[x.src][1]++}});
+  $('blocks').innerHTML='<div class="blk">'+it.map(x=>row(x.k,x.tm,x.t,x.w,x.steps,x.late,x)).join('')+'</div>';
+  const tot=it.length,p=tot?Math.round(dn/tot*100):0;
+  $('ringFg').style.strokeDashoffset=String(326.7*(1-(tot?dn/tot:0)));$('ringPct').textContent=p+'%';$('ringN').textContent=dn+' of '+tot+' done';
+  $('srcs').innerHTML=[['Knowledge Bank','kb'],['Finance Desk','fd'],['Project Glow Up','gu']].map(([n,s])=>`<li>${n}<span>${count[s][1]} of ${count[s][0]}</span></li>`).join('');
+  $('theme').textContent='Glow Up week plan: '+WEEK[js];
+  const at=compiledAt[day];$('snapNote').textContent=compiled[day]?('Rebuilt from your pages'+(at?' at '+new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')+' on '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+'. Items marked “Suggested time” have no fixed time in their page, so they’re placed in a free slot.'):'Worked out from the schedules, routines and follow-up dates saved in each page. A fresh list is rebuilt from your pages every morning before 7am. Items marked “Suggested time” have no fixed time in their page, so they’re placed in a free slot.';
+}
+$('blocks').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked){all[k]=k.includes('|')?true:day}else delete all[k];persist();render()});
+$('blocks').addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.open;if(k)open[k]=e.target.open},true);
+const go=async d=>{day=d;render();await loadCompiled(d);if(day===d)render()};
+const shift=n=>{const d=parse(day);d.setDate(d.getDate()+n);go(ymd(d))};
+$('dPrev').addEventListener('click',()=>shift(-1));$('dNext').addEventListener('click',()=>shift(1));$('dNow').addEventListener('click',()=>go(todayStr()));
+render();
+(async()=>{try{
+  if(typeof claude==='undefined'||!claude.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!db||!user)return;
+  const id=await user.id();if(!id)return;
+  dbRef=db;await loadCompiled(day);render();
+  doc=db.doc('data/users/'+id+'/today');
+  const snap=await doc.get();
+  if(snap.exists){const rt=(snap.data()||{}).ticks||{};all={...rt,...all};}
+  $('saveNote').textContent='Ticks saved to your account.';
+  if(Object.keys(all).length)persist();
+  render();
+}catch(e){}})();
 }
 </script>
 </body>
