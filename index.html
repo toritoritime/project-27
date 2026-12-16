@@ -480,7 +480,10 @@ const shift=n=>{const d=parse(day);d.setDate(d.getDate()+n);go(ymd(d))};
 $('dPrev').addEventListener('click',()=>shift(-1));$('dNext').addEventListener('click',()=>shift(1));$('dNow').addEventListener('click',()=>go(todayStr()));
 render();
 (async()=>{try{
-  if(typeof claude==='undefined'||!claude.use)return;
+  if(typeof claude==='undefined'||!claude.use){
+    try{const r=await fetch('today.json',{cache:'no-store'});if(r.ok){const v=await r.json();if(v&&v.date&&Array.isArray(v.items)){compiled[v.date]=v.items;compiledAt[v.date]=v.compiledAt||'';render()}}}catch(e){}
+    return;
+  }
   const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
   if(!db||!user)return;
   const id=await user.id();if(!id)return;
