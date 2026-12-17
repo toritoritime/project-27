@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-16",
-  "compiledAt": "2026-12-16T06:40:12Z",
+  "date": "2026-12-17",
+  "compiledAt": "2026-12-17T06:40:19Z",
   "items": [
     {
       "id": "gu-shower",
@@ -103,18 +103,18 @@
       "w": "Check the roles from the 08:30 search and update the application tracker: deadlines, contacts, follow-ups."
     },
     {
-      "id": "kb-fi5440",
+      "id": "kb-fi5441",
       "src": "kb",
       "tm": "11:20–12:30",
-      "t": "FI5440 Applied Financial Econometrics",
-      "w": "The next lesson in the FI5440 Test 2 tutor (weeks 5–10: misspecification, time series, unit roots and cointegration, volatility, panel data)."
+      "t": "FI5441 Advanced Corporate Finance",
+      "w": "Pre-semester: the next Phase 1 (“Before the module”) lesson in the FI5441 tutor. 16 lessons by 24 January."
     },
     {
       "id": "fd-zeus-ib-apply",
       "src": "fd",
       "tm": "12:30–13:15",
       "t": "Zeus Capital IB Analyst summer internship: prepare application",
-      "w": "Deadline 18 Dec 2026. Confirm 28 Jun–3 Sep availability and role preference first.",
+      "w": "Deadline tomorrow, 18 Dec 2026. Confirm 28 Jun–3 Sep availability and role preference first.",
       "urgent": true,
       "sug": true
     },
@@ -127,17 +127,17 @@
       "sug": true
     },
     {
-      "id": "lang-fr",
+      "id": "lang-es",
       "src": "kb",
       "tm": "13:30–14:40",
-      "t": "French",
+      "t": "Spanish",
       "steps": [
-        "13:30–13:35 · Phrase cards — Due cards and up to 5 new phrases.",
-        "13:35–13:55 · Listening — A longer piece: a podcast episode or part of a series. Shadow 1–2 minutes of it at the end.",
-        "13:55–14:00 · Break",
-        "14:00–14:25 · Conversation — A native speaker (italki or Tandem) every Sunday, and on at least 2 French days a week in holidays. Other days: speak alone on a topic, recorded.",
-        "14:25–14:30 · Break",
-        "14:30–14:40 · Pronunciation — Read a short article aloud, record it, compare with native audio, and redo the hard sentences."
+        "13:30–13:45 · Flashcards — Due reviews, then 15 new words or phrases.",
+        "13:45–14:05 · Listening — A longer beginner video or podcast. Shadow 1–2 minutes of it at the end.",
+        "14:05–14:10 · Break",
+        "14:10–14:30 · Speaking — Speak alone on a topic, recorded. From February, one weekend slot a week becomes a tutor conversation (italki or Tandem).",
+        "14:30–14:35 · Break",
+        "14:35–14:40 · Glue words or one grammar point — Learn it, then write and say three sentences that use it."
       ]
     },
     {
@@ -173,18 +173,18 @@
       "w": "Your next Project Quant lessons."
     },
     {
-      "id": "kb-puzzles",
+      "id": "kb-backtest",
       "src": "kb",
       "tm": "16:10–16:40",
-      "t": "Puzzles · Brain teasers (Zhou, ch. 2)",
-      "w": "10 min mental arithmetic (2-digit × 2-digit multiplication), then 20 min of Brain teasers (Zhou, ch. 2). One sentence on what makes each problem hard before you start, one general lesson after."
+      "t": "Python backtest · load and clean daily price data into a tidy structure",
+      "w": "10 min mental arithmetic (2-digit × 2-digit multiplication), then 20 min building the backtest of a small trading strategy, cleanly: load and clean daily price data into a tidy structure."
     },
     {
       "id": "fd-zeus-er-apply",
       "src": "fd",
       "tm": "16:40–17:25",
       "t": "Zeus Capital Equity Research summer internship: prepare application",
-      "w": "Deadline 18 Dec 2026. Confirm 28 Jun–3 Sep availability and role preference first.",
+      "w": "Deadline tomorrow, 18 Dec 2026. Confirm 28 Jun–3 Sep availability and role preference first.",
       "urgent": true,
       "sug": true
     },
@@ -200,9 +200,9 @@
       "id": "lang-de",
       "src": "kb",
       "tm": "18:30–21:40",
-      "t": "Spanish flashcards, then German",
+      "t": "French flashcards, then German",
       "steps": [
-        "18:30–18:40 · Spanish flashcards — Due reviews only, no new cards. Keeps both Romance decks reviewed every day.",
+        "18:30–18:40 · French flashcards — Due reviews only, no new cards. Keeps both Romance decks reviewed every day.",
         "18:40–18:45 · Warm-up — One dialogue in the Dialogues tab, scored.",
         "18:45–19:15 · Free speaking, recorded — Phone recording. Talk about your day or plans and note every phrase you couldn’t say.",
         "19:15–19:20 · Break",
@@ -223,7 +223,7 @@
       "tm": "21:40–21:50",
       "t": "Evening skincare",
       "steps": [
-        "Double cleanse: balm or oil, then foam",
+        "Double cleanse: balm or oil, then foam (removes SPF)",
         "Prescribed treatment applied as directed",
         "Hydrating toner after the prescription",
         "Moisturise"
@@ -231,11 +231,18 @@
       "sug": true
     },
     {
-      "id": "kb-fi5699",
+      "id": "kb-mythology",
       "src": "kb",
-      "tm": "21:50–23:00",
-      "t": "FI5699 Dissertation",
-      "w": "The dissertation: topic, reading list and proposal, ready for term."
+      "tm": "21:50–22:15",
+      "t": "Mythology",
+      "w": "One myth from the Mythology Library: 3 a week, the traditions taking turns."
+    },
+    {
+      "id": "kb-past-syllabus",
+      "src": "kb",
+      "tm": "22:20–23:00",
+      "t": "Past the syllabus · FI5309 · AI and machine learning in finance",
+      "w": "Open question: do machine-learning return predictions survive out of sample and after costs? Read one or two recent papers and write a half-page note."
     },
     {
       "id": "kb-reading",
