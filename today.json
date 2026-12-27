@@ -1,255 +1,34 @@
 {
-  "date": "2026-12-17",
-  "compiledAt": "2026-12-17T06:40:19Z",
-  "items": [
-    {
-      "id": "gu-shower",
-      "src": "gu",
-      "tm": "05:00–05:15",
-      "t": "Shower",
-      "w": "Lukewarm, gentle body wash; satin-lined cap over your hair. Body cream or oil on damp skin after.",
-      "sug": true
-    },
-    {
-      "id": "gu-am-skin",
-      "src": "gu",
-      "tm": "05:15–05:25",
-      "t": "Morning skincare",
-      "steps": [
-        "Water or gentle foam cleanse",
-        "Hydrating toner, 1–3 pats",
-        "Niacinamide or propolis serum + eye cream",
-        "Agreed morning active (only the one your clinician or pharmacist agreed)",
-        "Moisturise",
-        "Tinted SPF 30+ (non-negotiable with hydroquinone)"
-      ],
-      "sug": true
-    },
-    {
-      "id": "kb-maths",
-      "src": "kb",
-      "tm": "06:00–07:20",
-      "t": "Mathematics",
-      "w": "The next steps in Mathematics."
-    },
-    {
-      "id": "kb-markets",
-      "src": "kb",
-      "tm": "07:20–07:50",
-      "t": "Markets",
-      "w": "Overnight moves, rates, futures, the Asian close, what Europe will open on. One prediction in your journal; score last week’s on Friday."
-    },
-    {
-      "id": "fd-gs-telaviv-review",
-      "src": "fd",
-      "tm": "08:00",
-      "t": "Goldman Sachs Tel Aviv internship: status review",
-      "w": "10:00 Tel Aviv time; overdue since 15 Dec. On hold: await the 2 Dec Stockholm contact outcome, no separate Goldman approach; check the portal first.",
-      "late": true,
-      "carry": true
-    },
-    {
-      "id": "lang-sv",
-      "src": "kb",
-      "tm": "08:00–11:00",
-      "t": "Swedish",
-      "steps": [
-        "08:00–08:05 · Warm-up — One Stories dialogue, scored.",
-        "08:05–08:35 · Free speaking, recorded — Phone recording. Talk about your day or plans and note every phrase you couldn’t say.",
-        "08:35–08:40 · Break",
-        "08:40–09:05 · Flashcards, part 1: due reviews — Your own deck; the Learn tab for review.",
-        "09:05–09:10 · Break",
-        "09:10–09:30 · Flashcards, part 2: 30 new words — Your own deck.",
-        "09:30–09:40 · Shadowing and pronunciation — Hear tab or the Say it drill.",
-        "09:40–09:55 · Long break",
-        "09:55–10:25 · Conversation — A native speaker most days; otherwise listen to a short clip and retell it.",
-        "10:25–10:30 · Break",
-        "10:30–10:50 · Content you enjoy — Pull useful phrases into the deck.",
-        "10:50–11:00 · Translation and grammar gaps — Your own thoughts, translated, then said aloud."
-      ]
-    },
-    {
-      "id": "fd-fidelio-review",
-      "src": "fd",
-      "tm": "09:00",
-      "t": "Fidelio Capital: inbox review after 2 Dec email",
-      "w": "10:00 Stockholm time; overdue since 9 Dec. If no reply, check spam and out-of-office; at most one brief nudge in the same thread.",
-      "late": true,
-      "carry": true
-    },
-    {
-      "id": "fd-gs-frankfurt-review",
-      "src": "fd",
-      "tm": "10:00",
-      "t": "Goldman Sachs Frankfurt analyst: review",
-      "w": "Overdue since 1 Dec. On hold: await the 2 Dec Stockholm contact outcome, no separate approach; check the portal first.",
-      "late": true,
-      "carry": true
-    },
-    {
-      "id": "fd-gs-stockholm-review",
-      "src": "fd",
-      "tm": "10:00",
-      "t": "Goldman Sachs Stockholm internship: review after 2 Dec LinkedIn contact",
-      "w": "Overdue since 9 Dec. Check whether it was a connection request or a delivered message; at most one short nudge, consolidated across Goldman roles.",
-      "late": true,
-      "carry": true
-    },
-    {
-      "id": "kb-finance-desk",
-      "src": "kb",
-      "tm": "11:00–11:20",
-      "t": "Finance Desk",
-      "w": "Check the roles from the 08:30 search and update the application tracker: deadlines, contacts, follow-ups."
-    },
-    {
-      "id": "kb-fi5441",
-      "src": "kb",
-      "tm": "11:20–12:30",
-      "t": "FI5441 Advanced Corporate Finance",
-      "w": "Pre-semester: the next Phase 1 (“Before the module”) lesson in the FI5441 tutor. 16 lessons by 24 January."
-    },
-    {
-      "id": "fd-zeus-ib-apply",
-      "src": "fd",
-      "tm": "12:30–13:15",
-      "t": "Zeus Capital IB Analyst summer internship: prepare application",
-      "w": "Deadline tomorrow, 18 Dec 2026. Confirm 28 Jun–3 Sep availability and role preference first.",
-      "urgent": true,
-      "sug": true
-    },
-    {
-      "id": "fd-review",
-      "src": "fd",
-      "tm": "13:15–13:30",
-      "t": "Daily review: move one application forward",
-      "w": "About 15 minutes in Finance Desk.",
-      "sug": true
-    },
-    {
-      "id": "lang-es",
-      "src": "kb",
-      "tm": "13:30–14:40",
-      "t": "Spanish",
-      "steps": [
-        "13:30–13:45 · Flashcards — Due reviews, then 15 new words or phrases.",
-        "13:45–14:05 · Listening — A longer beginner video or podcast. Shadow 1–2 minutes of it at the end.",
-        "14:05–14:10 · Break",
-        "14:10–14:30 · Speaking — Speak alone on a topic, recorded. From February, one weekend slot a week becomes a tutor conversation (italki or Tandem).",
-        "14:30–14:35 · Break",
-        "14:35–14:40 · Glue words or one grammar point — Learn it, then write and say three sentences that use it."
-      ]
-    },
-    {
-      "id": "kb-mind-bank",
-      "src": "kb",
-      "tm": "14:40–15:10",
-      "t": "Mind Bank",
-      "w": "The day’s Mind Bank session."
-    },
-    {
-      "id": "fd-warburg-review",
-      "src": "fd",
-      "tm": "15:00",
-      "t": "Warburg Pincus US Analyst: application review",
-      "w": "10:00 New York time; overdue since 1 Dec. Check actual correspondence first; one focused graduation-eligibility question, one channel once.",
-      "late": true,
-      "carry": true
-    },
-    {
-      "id": "fd-ccaventus-review",
-      "src": "fd",
-      "tm": "15:00",
-      "t": "Ccaventus Analyst Program: review after 1 Dec LinkedIn contact",
-      "w": "10:00 New York time; overdue since 8 Dec. Check whether the contact accepted or received the message before deciding on one nudge.",
-      "late": true,
-      "carry": true
-    },
-    {
-      "id": "kb-quant",
-      "src": "kb",
-      "tm": "15:10–16:10",
-      "t": "Project Quant",
-      "w": "Your next Project Quant lessons."
-    },
-    {
-      "id": "kb-backtest",
-      "src": "kb",
-      "tm": "16:10–16:40",
-      "t": "Python backtest · load and clean daily price data into a tidy structure",
-      "w": "10 min mental arithmetic (2-digit × 2-digit multiplication), then 20 min building the backtest of a small trading strategy, cleanly: load and clean daily price data into a tidy structure."
-    },
-    {
-      "id": "fd-zeus-er-apply",
-      "src": "fd",
-      "tm": "16:40–17:25",
-      "t": "Zeus Capital Equity Research summer internship: prepare application",
-      "w": "Deadline tomorrow, 18 Dec 2026. Confirm 28 Jun–3 Sep availability and role preference first.",
-      "urgent": true,
-      "sug": true
-    },
-    {
-      "id": "kb-course",
-      "src": "kb",
-      "tm": "17:25–18:10",
-      "t": "FI5308 Banks, the economy and Society · Week 1",
-      "w": "From savers and borrowers to intermediation.",
-      "sug": true
-    },
-    {
-      "id": "lang-de",
-      "src": "kb",
-      "tm": "18:30–21:40",
-      "t": "French flashcards, then German",
-      "steps": [
-        "18:30–18:40 · French flashcards — Due reviews only, no new cards. Keeps both Romance decks reviewed every day.",
-        "18:40–18:45 · Warm-up — One dialogue in the Dialogues tab, scored.",
-        "18:45–19:15 · Free speaking, recorded — Phone recording. Talk about your day or plans and note every phrase you couldn’t say.",
-        "19:15–19:20 · Break",
-        "19:20–19:45 · Flashcards, part 1: due reviews — Your own deck; the Study tab for review.",
-        "19:45–19:50 · Break",
-        "19:50–20:10 · Flashcards, part 2: 30 new words — Your own deck.",
-        "20:10–20:20 · Shadowing and pronunciation — Hear tab.",
-        "20:20–20:35 · Long break",
-        "20:35–21:05 · Conversation — A native speaker most days; otherwise listen to a short clip and retell it.",
-        "21:05–21:10 · Break",
-        "21:10–21:30 · Content you enjoy — Pull useful phrases into the deck.",
-        "21:30–21:40 · Translation and grammar gaps — Your own thoughts, translated, then said aloud."
-      ]
-    },
-    {
-      "id": "gu-pm-skin",
-      "src": "gu",
-      "tm": "21:40–21:50",
-      "t": "Evening skincare",
-      "steps": [
-        "Double cleanse: balm or oil, then foam (removes SPF)",
-        "Prescribed treatment applied as directed",
-        "Hydrating toner after the prescription",
-        "Moisturise"
-      ],
-      "sug": true
-    },
-    {
-      "id": "kb-mythology",
-      "src": "kb",
-      "tm": "21:50–22:15",
-      "t": "Mythology",
-      "w": "One myth from the Mythology Library: 3 a week, the traditions taking turns."
-    },
-    {
-      "id": "kb-past-syllabus",
-      "src": "kb",
-      "tm": "22:20–23:00",
-      "t": "Past the syllabus · FI5309 · AI and machine learning in finance",
-      "w": "Open question: do machine-learning return predictions survive out of sample and after costs? Read one or two recent papers and write a half-page note."
-    },
-    {
-      "id": "kb-reading",
-      "src": "kb",
-      "tm": "23:00–23:59",
-      "t": "Reading hour",
-      "w": "A book you choose, fiction or non-fiction."
-    }
-  ]
+ "date": "2026-12-27",
+ "compiledAt": "2026-12-27T13:43:00Z",
+ "items": [
+  {"id": "gu-shower", "src": "gu", "tm": "05:00–05:15", "t": "Shower", "w": "Lukewarm, gentle body wash; satin-lined cap over your hair.", "sug": true},
+  {"id": "gu-am-skin", "src": "gu", "tm": "05:15–05:25", "t": "Morning skincare", "steps": ["Water or gentle foam cleanse", "Hydrating toner, 1–3 pats", "Niacinamide or propolis serum + eye cream", "Agreed morning active (only the one your clinician or pharmacist agreed)", "Moisturise", "Tinted SPF 30+ (non-negotiable with hydroquinone)"], "sug": true},
+  {"id": "fd-review", "src": "fd", "tm": "05:25–05:40", "t": "Daily review: move one application forward", "w": "About 15 minutes in Finance Desk.", "sug": true},
+  {"id": "lang-de", "src": "kb", "tm": "06:00–09:10", "t": "Spanish flashcards, then German", "steps": ["06:00–06:10 · Spanish flashcards — Due reviews only, no new cards. Keeps both Romance decks reviewed every day.", "06:10–06:15 · Warm-up — One dialogue in the Dialogues tab, scored.", "06:15–06:45 · Free speaking, recorded — Phone recording. Talk about your day or plans and note every phrase you couldn’t say.", "06:45–06:50 · Break", "06:50–07:15 · Flashcards, part 1: due reviews — Your own deck; the Study tab for review.", "07:15–07:20 · Break", "07:20–07:40 · Flashcards, part 2: 30 new words — Your own deck.", "07:40–07:50 · Shadowing and pronunciation — Hear tab.", "07:50–08:05 · Long break", "08:05–08:35 · Conversation — A native speaker most days; otherwise listen to a short clip and retell it.", "08:35–08:40 · Break", "08:40–09:00 · Content you enjoy — Pull useful phrases into the deck.", "09:00–09:10 · Translation and grammar gaps — Your own thoughts, translated, then said aloud.", "Spanish weekly check (10 min, Sunday): re-record Tuesday’s speaking topic and count the words you now have that you lacked then. Write down the 3 mistakes that keep coming back.", "German weekly check (10 min, Sunday): re-record last week’s topic and compare. Rescore one dialogue in the Dialogues tab, then filter the word list by Learning and redo the shaky ones. Write down the 3 mistakes that keep coming back."]},
+  {"id": "fd-gs-telaviv-review", "src": "fd", "tm": "10:00 Tel Aviv time", "t": "Goldman Sachs Tel Aviv internship: status review", "w": "Overdue since 2 Dec. On hold: no separate approach after the 2 Dec Stockholm contact; check the portal first.", "late": true, "carry": true},
+  {"id": "fd-fidelio-review", "src": "fd", "tm": "10:00 Stockholm time", "t": "Fidelio Capital: inbox review after 2 Dec email", "w": "Overdue since 9 Dec. Check actual correspondence before any follow-up.", "late": true, "carry": true},
+  {"id": "fd-citi-review", "src": "fd", "tm": "10:00 Berlin time", "t": "Citi IB Placement Analyst: application review", "w": "Overdue since 23 Dec. No immediate status chase; check acknowledgement or assigned recruiter first.", "late": true, "carry": true},
+  {"id": "kb-markets", "src": "kb", "tm": "09:10–09:40", "t": "Markets", "w": "Overnight moves, rates, futures, the Asian close, what Europe will open on. One prediction in your journal; score last week’s on Friday."},
+  {"id": "kb-maths", "src": "kb", "tm": "09:40–11:00", "t": "Mathematics", "w": "The next steps in Mathematics."},
+  {"id": "fd-gs-frankfurt-review", "src": "fd", "tm": "10:00", "t": "Goldman Sachs Frankfurt analyst: review", "w": "Overdue since 1 Dec. On hold: no separate approach after the 2 Dec Stockholm contact; check the portal first.", "late": true, "carry": true},
+  {"id": "fd-gs-stockholm-review", "src": "fd", "tm": "10:00", "t": "Goldman Sachs Stockholm internship: review after 2 Dec LinkedIn contact", "w": "Overdue since 9 Dec. Check correspondence before any nudge; consolidate across Goldman roles.", "late": true, "carry": true},
+  {"id": "fd-gresearch-review", "src": "fd", "tm": "10:00", "t": "G-Research Quant Research Internship: inbox and portal review", "w": "Overdue since 18 Dec. Check acknowledgement, tests and employer instructions; no message scheduled.", "late": true, "carry": true},
+  {"id": "kb-finance-desk", "src": "kb", "tm": "11:00–11:20", "t": "Finance Desk", "w": "Check the roles from the 08:30 search and update the application tracker: deadlines, contacts, follow-ups."},
+  {"id": "kb-weekly-review-1", "src": "kb", "tm": "11:20–12:30", "t": "Weekly review, part 1", "w": "Score the week’s market predictions. Finance Desk: every application, deadlines, follow-ups due. Skim arXiv q-fin and one firm research blog. Choose next week’s event and the person you’ll message. Check this week’s Project Quant paper or build from memory: if you can’t rebuild it, it rolls over. Last Sunday of the month: rebuild an earlier paper from a blank page and look at the maths, Mind Bank and language trends."},
+  {"id": "fd-bofa-check", "src": "fd", "tm": "12:30–13:00", "t": "Bank of America IB 2027 Full-time Analyst: check eligibility and apply", "w": "Deadline 31 Dec 2026. Check eligibility, availability and sponsorship before applying.", "sug": true},
+  {"id": "fd-bnp-check", "src": "fd", "tm": "13:00–13:30", "t": "BNP Paribas IB M&A internship (Q4 2027): check eligibility", "w": "Deadline 31 Dec 2026.", "sug": true},
+  {"id": "lang-fr", "src": "kb", "tm": "13:30–14:40", "t": "French", "steps": ["13:30–13:35 · Phrase cards — Due cards and up to 5 new phrases.", "13:35–13:55 · Listening — A longer piece: a podcast episode or part of a series. Shadow 1–2 minutes of it at the end.", "13:55–14:00 · Break", "14:00–14:25 · Conversation — A native speaker (italki or Tandem) every Sunday, and on at least 2 French days a week in holidays. Other days: speak alone on a topic, recorded.", "14:25–14:30 · Break", "14:30–14:40 · Pronunciation — Read a short article aloud, record it, compare with native audio, and redo the hard sentences.", "French weekly check (10 min, Sunday): replay a clip from early in the week without subtitles and note how much more you follow. Write down the 3 mistakes that keep coming back."]},
+  {"id": "kb-mind-bank", "src": "kb", "tm": "14:40–15:10", "t": "Mind Bank", "w": "The day’s Mind Bank session."},
+  {"id": "fd-warburg-review", "src": "fd", "tm": "10:00 New York time", "t": "Warburg Pincus US Analyst: application review", "w": "Overdue since 1 Dec. Check actual correspondence first.", "late": true, "carry": true},
+  {"id": "fd-ccaventus-review", "src": "fd", "tm": "10:00 New York time", "t": "Ccaventus Analyst Program: review after 1 Dec LinkedIn contact", "w": "Overdue since 8 Dec. Check whether the contact received the message before deciding on one nudge.", "late": true, "carry": true},
+  {"id": "kb-weekly-review-2", "src": "kb", "tm": "15:10–16:40", "t": "Weekly review, part 2", "w": "Plan next week: which FI5440 and FI5441 lessons, the quant paper, the dissertation section. Read back the week’s lesson lines from puzzles and problems."},
+  {"id": "fd-rothschild-check", "src": "fd", "tm": "16:40–17:00", "t": "Rothschild & Co IB Graduate: confirm eligibility", "w": "Deadline 31 Dec 2026. Confirm eligibility and current application availability.", "sug": true},
+  {"id": "kb-weekly-reset", "src": "kb", "tm": "17:00–17:20", "t": "Review and prepare for next week", "w": "Check completion and add new classes, exams and assignments before 20:30 London time.", "sug": true},
+  {"id": "gu-hair-wash", "src": "gu", "tm": "17:20–18:30", "t": "Hair wash day", "steps": ["Pre-wash: Braid Twist Remover + coconut oil on the lengths only (20–30 min)", "Ketoconazole on the scalp only, full contact time, rinse", "Noughty on the scalp, lather down the lengths (As I Am Curl Clarity instead every 4th week)", "Deep conditioner, plastic cap 20 min, detangle, rinse", "Glaze Supergloss on the lengths, rinse", "Leave-in, then heat protectant, lengths only", "Blow-dry the full length, medium heat, paddle brush (not on the thin band or the hairline)", "Set the ends: jumbo rods rolled under, crown flat", "Scalp fully dry before bed", "Weekly parting photo, same light", "Wash bonnet, scarf, pillowcase, comb and rods"], "sug": true, "urgent": true},
+  {"id": "lang-sv", "src": "kb", "tm": "18:30–21:30", "t": "Swedish", "steps": ["18:30–18:35 · Warm-up — One Stories dialogue, scored.", "18:35–19:05 · Free speaking, recorded — Phone recording. Talk about your day or plans and note every phrase you couldn’t say.", "19:05–19:10 · Break", "19:10–19:35 · Flashcards, part 1: due reviews — Your own deck; the Learn tab for review.", "19:35–19:40 · Break", "19:40–20:00 · Flashcards, part 2: 30 new words — Your own deck.", "20:00–20:10 · Shadowing and pronunciation — Hear tab or the Say it drill.", "20:10–20:25 · Long break", "20:25–20:55 · Conversation — A native speaker most days; otherwise listen to a short clip and retell it.", "20:55–21:00 · Break", "21:00–21:20 · Content you enjoy — Pull useful phrases into the deck.", "21:20–21:30 · Translation and grammar gaps — Your own thoughts, translated, then said aloud.", "Swedish weekly check (10 min, Sunday): re-record last week’s topic and compare. Take the Quiz tab, then rescore one Stories dialogue against last week’s score. Write down the 3 mistakes that keep coming back."]},
+  {"id": "gu-pm-skin", "src": "gu", "tm": "21:30–21:40", "t": "Evening skincare", "steps": ["Double cleanse: balm or oil, then foam (removes SPF)", "Prescribed treatment applied as directed", "Hydrating toner after the prescription", "Moisturise"], "sug": true},
+  {"id": "kb-catch-up", "src": "kb", "tm": "21:50–23:00", "t": "Catch-up", "w": "Whichever module fell behind this week: FI5440, FI5441 or FI5699."},
+  {"id": "kb-reading", "src": "kb", "tm": "23:00–23:59", "t": "Reading hour", "w": "A book you choose, fiction or non-fiction."}
+ ]
 }
