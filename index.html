@@ -77,9 +77,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offs
 <header class="band hero">
   <div class="wrap hgrid">
     <div>
-      <span class="status"><i aria-hidden="true"></i>8 projects active</span>
+      <span class="status"><i aria-hidden="true"></i>7 projects active</span>
       <h1>Welcome to <span>Project 27</span></h1>
-      <p class="lead">Everything for the year ahead in one place: four languages to learn, a plan to look and feel your best, a path into finance, a handle on your money, and a study hub for your MSc and mythology.</p>
+      <p class="lead">Everything for the year ahead in one place: three languages to learn, a plan to look and feel your best, a path into finance, a handle on your money, and a study hub for your MSc and mythology.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="cta" href="#projects">View projects <span aria-hidden="true">↓</span></a><a class="cta ghost" href="#today">Today’s list</a></div>
     </div>
     <div class="orbit" aria-label="Project map">
@@ -90,7 +90,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offs
       </svg>
       <div class="core" aria-hidden="true">27</div>
       <a class="node" style="left:50%;top:12.5%" href="https://toritoritime.github.io/german-dashboard/german-dashboard-upload/"><b><i></i></b>Deutsch</a>
-      <a class="node" style="left:76.5%;top:23.5%" href="https://toritoritime.github.io/swedish-50/#learn"><b><i></i></b>Svenska</a>
       <a class="node" style="left:87.5%;top:50%" href="https://claude.ai/artifact/DkrRNPYZGjFoKhX5dpSXGM"><b><i></i></b>Español</a>
       <a class="node" style="left:76.5%;top:76.5%" href="https://claude.ai/artifact/KeDZKAA3Mn86eaZXaxpiQi"><b><i></i></b>Français</a>
       <a class="node" style="left:50%;top:87.5%" href="https://claude.ai/artifact/CpLZq5GgQV8zQ91AfxMo4m"><b><i></i></b>Glow Up</a>
@@ -133,12 +132,6 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 40px}
         <h3>das Deutschtraining</h3>
         <p>A study primer for the 100 most useful words in standard German. Work through flashcards, grade how well you know each word, and track it from new to mastered, then hear every word spoken in real video clips.</p>
         <ul class="tags"><li>German</li><li>Flashcards</li><li>Video clips</li></ul>
-      </a>
-      <a class="card" href="https://toritoritime.github.io/swedish-50/#learn">
-        <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="arrow" aria-hidden="true">→</span></div>
-        <h3>Svenskövning</h3>
-        <p>Your Swedish learning hub for the 100 core words. Flip ruled index cards, take quizzes, practise saying each word aloud with native audio, follow short dialogues, and watch your progress bar fill up.</p>
-        <ul class="tags"><li>Swedish</li><li>Quizzes</li><li>Audio and dialogues</li></ul>
       </a>
       <a class="card" href="https://claude.ai/artifact/DkrRNPYZGjFoKhX5dpSXGM">
         <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg></span><span class="arrow" aria-hidden="true">→</span></div>
@@ -268,37 +261,6 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 40px}
 const KB='https://claude.ai/artifact/6Svg5T3UY9tusL6wYM3P1g',GU='https://claude.ai/artifact/CpLZq5GgQV8zQ91AfxMo4m',FD='https://claude.ai/artifact/Qe6m51TLNH21iDEiUESkwP';
 const L=s=>s.trim().split('\n').map(x=>x.trim()).filter(Boolean);
 /* ---- Knowledge Bank language plan (weekday 0 = Monday) ---- */
-const SV_LONG=L(`08:00–08:05 · Warm-up — One Stories dialogue, scored.
-08:05–08:35 · Free speaking, recorded — Phone recording. Talk about your day or plans and note every phrase you couldn’t say.
-08:35–08:40 · Break
-08:40–09:05 · Flashcards, part 1: due reviews — Your own deck; the Learn tab for review.
-09:05–09:10 · Break
-09:10–09:30 · Flashcards, part 2: 30 new words — Your own deck.
-09:30–09:40 · Shadowing and pronunciation — Hear tab or the Say it drill.
-09:40–09:55 · Long break
-09:55–10:25 · Conversation — A native speaker most days; otherwise listen to a short clip and retell it.
-10:25–10:30 · Break
-10:30–10:50 · Content you enjoy — Pull useful phrases into the deck.
-10:50–11:00 · Translation and grammar gaps — Your own thoughts, translated, then said aloud.`);
-const SV_TERM=L(`08:00–08:05 · Warm-up — One Stories dialogue: record line by line, check the score.
-08:05–08:30 · Free speaking, recorded — Talk about your day, course or plans. Note every phrase you couldn’t say.
-08:30–08:35 · Break
-08:35–09:00 · Flashcards, part 1: due reviews — Learn tab until all 100 are in, then your own deck.
-09:00–09:05 · Break
-09:05–09:20 · Flashcards, part 2: 20 new words — Your own deck: frequency list plus your phrases.
-09:20–09:30 · Shadowing — Hear tab (Athina), 0.8× then 1×, or the Say it drill.
-09:30–09:35 · Break
-09:35–09:45 · Fill one gap — Translate 2–3 of your own thoughts, or one grammar point you got stuck on. Say them aloud.`);
-const SV_TWKND=last=>L(`08:00–08:05 · Warm-up — One Stories dialogue, scored.
-08:05–08:30 · Free speaking, recorded — Talk about your day, course or plans. Note every phrase you couldn’t say.
-08:30–08:35 · Break
-08:35–09:00 · Flashcards, part 1: due reviews — Your own deck and the page’s due cards.
-09:00–09:05 · Break
-09:05–09:25 · Flashcards, part 2: 25 new words — Your own deck: frequency list plus your phrases.
-09:25–09:35 · Shadowing — Hear tab.
-09:35–09:40 · Break
-09:40–09:50 · Fill one gap — Translation or one grammar point.
-09:50–10:00 · Long break`).concat([last]);
 const FR_LONG=L(`13:30–13:35 · Phrase cards — Due cards and up to 5 new phrases.
 13:35–13:55 · Listening — A longer piece: a podcast episode or part of a series. Shadow 1–2 minutes of it at the end.
 13:55–14:00 · Break
@@ -351,7 +313,6 @@ const DE_TWKND=(lang,last)=>[RF(lang)].concat(L(`18:40–18:45 · Warm-up — On
 20:15–20:20 · Break
 20:20–20:30 · Fill one gap — Translation or one grammar point.
 20:30–20:40 · Long break`),[last]);
-const CK_SV='Swedish weekly check (10 min, Sunday): re-record last week’s topic and compare. Take the Quiz tab, then rescore one Stories dialogue against last week’s score. Write down the 3 mistakes that keep coming back.';
 const CK_FR='French weekly check (10 min, Sunday): replay a clip from early in the week without subtitles and note how much more you follow. Write down the 3 mistakes that keep coming back.';
 const CK_ES='Spanish weekly check (10 min, Sunday): re-record Tuesday’s speaking topic and count the words you now have that you lacked then. Write down the 3 mistakes that keep coming back.';
 const CK_DE='German weekly check (10 min, Sunday): re-record last week’s topic and compare. Rescore one dialogue in the Dialogues tab, then filter the word list by Learning and redo the shaky ones. Write down the 3 mistakes that keep coming back.';
@@ -360,12 +321,10 @@ function langPlan(d,wd){
   const term=d>='2027-01-26'&&d<='2027-04-30',sun=wd===6,out=[];
   const romLang=wd%2===0?'French':'Spanish',flashLang=wd%2===0?'Spanish':'French';
   if(!term){
-    out.push({id:'sv',tm:'08:00–11:00',t:'Swedish',steps:SV_LONG.concat(sun?[CK_SV]:[])});
     out.push({id:'ro',tm:'13:30–14:40',t:romLang,steps:(romLang==='French'?FR_LONG:ES_LONG).concat(sun?[CK_FR]:[])});
     out.push({id:'de',tm:'18:30–21:40',t:flashLang+' flashcards, then German',steps:DE_LONG(flashLang).concat(sun?[CK_ES,CK_DE]:[])});
   }else{
     const wknd=wd>=5;
-    out.push({id:'sv',tm:wknd?'08:00–10:25':'08:00–09:45',t:'Swedish',steps:wknd?SV_TWKND(sun?'10:00–10:25 · Content you enjoy — Then summarise it aloud and do the weekly check. Add useful phrases to your deck.':'10:00–10:25 · Conversation — A native speaker on italki or Tandem. Add useful phrases to your deck.').concat(sun?[CK_SV]:[]):SV_TERM});
     out.push({id:'ro',tm:wknd?'13:30–14:40':'13:30–14:05',t:romLang,steps:wknd?(romLang==='French'?FR_LONG.concat(sun?[CK_FR]:[]):ES_LONG):(romLang==='French'?FR_SHORT:ES_SHORT)});
     out.push({id:'de',tm:wknd?'18:30–21:05':'18:30–20:25',t:flashLang+' flashcards, then German',steps:wknd?DE_TWKND(flashLang,sun?'20:40–21:05 · Content you enjoy — Then summarise it aloud and do the weekly check. Add useful phrases to your deck.':'20:40–21:05 · Conversation — A native speaker on italki or Tandem. Add useful phrases to your deck.').concat(sun?[CK_ES,CK_DE]:[]):DE_TERM(flashLang)});
   }
