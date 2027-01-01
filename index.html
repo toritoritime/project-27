@@ -382,38 +382,42 @@ const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
 const todayStr=()=>ymd(new Date());
 let day=todayStr(),ticks={},open={},doc=null;
 const LS='p27-today';
-const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}}};
+/* every tick belongs to one day ("date|id"); older undated ticks move to the day they were made */
+const byDay=a=>{for(const k of Object.keys(a)){if(k.includes('|'))continue;if(typeof a[k]==='string')a[a[k]+'|'+k]=true;delete a[k]}return a};
+const loadLocal=()=>{try{return byDay(JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){return {}}};
 const saveLocal=a=>{try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}};
 let all=loadLocal();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function key(id,dated){return dated?id:day+'|'+id}
+function key(id){return day+'|'+id}
 function isDone(k){return !!all[k]}
-let saveT;
+let saveT,mine={};
+/* account copy wins, except for changes made here that aren't saved yet */
+async function pull(){const snap=await doc.get();if(!snap.exists)return;all=byDay({...((snap.data()||{}).ticks||{})});for(const k of Object.keys(mine)){if(mine[k])all[k]=true;else delete all[k]}saveLocal(all);render()}
 function prune(){const cut=new Date();cut.setDate(cut.getDate()-60);const c=ymd(cut);for(const k of Object.keys(all)){const d=k.includes('|')?k.split('|')[0]:all[k];if(typeof d==='string'&&d<c)delete all[k]}}
-function persist(){prune();saveLocal(all);clearTimeout(saveT);saveT=setTimeout(async()=>{if(!doc)return;try{await doc.set({ticks:all,updatedAt:new Date().toISOString()});$('saveNote').textContent='Ticks saved to your account.'}catch(e){$('saveNote').textContent='Couldn’t save to your account just now; kept in this browser.'}},500)}
+function persist(){prune();saveLocal(all);clearTimeout(saveT);saveT=setTimeout(async()=>{if(!doc)return;try{const sent={...mine};await doc.set({ticks:all,updatedAt:new Date().toISOString()});for(const k in sent)if(mine[k]===sent[k])delete mine[k];$('saveNote').textContent='Ticks saved to your account.'}catch(e){$('saveNote').textContent='Couldn’t save to your account just now; kept in this browser.'}},500)}
 function row(k,tm,t,w,steps,late,x){x=x||{};
   const done=isDone(k),sid='c'+k.replace(/[^a-z0-9]/gi,'_');
   return `<div class="row${done?' done':''}"><input type="checkbox" id="${sid}" data-k="${esc(k)}"${done?' checked':''}><div><label for="${sid}">${tm?`<span class="tm">${esc(tm)}</span>`:''}<span class="t">${esc(t)}</span>${late?'<span class="late">Overdue</span>':''}${x.urgent?'<span class="late urg">Urgent</span>':''}<a class="chip" href="${SRC[x.src][1]}">${SRC[x.src][0]}</a>${x.sug?'<span class="sg">Suggested time</span>':''}${w?`<span class="w">${esc(w)}</span>`:''}</label>${steps&&steps.length?`<details data-open="${esc(k)}"${open[k]?' open':''}><summary>Show the ${steps.length} steps</summary><ol>${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`:''}</div></div>`;
 }
 const SRC={kb:['Knowledge Bank',KB],fd:['Finance Desk',FD],gu:['Glow Up',GU]};
 let compiled={},dbRef=null,compiledAt={};
-function fromCompiled(list){return list.filter(x=>x&&x.id&&x.t&&x.tm).map(x=>({src:['kb','fd','gu'].includes(x.src)?x.src:'gu',k:x.carry?String(x.id):key(String(x.id)),tm:String(x.tm),t:String(x.t),w:x.w?String(x.w):'',steps:Array.isArray(x.steps)?x.steps.map(String):null,urgent:!!x.urgent,late:!!x.late&&!(x.carry&&all[x.id]),sug:!!x.sug})).filter(x=>!x.k.includes('|')||true).sort((a,b)=>a.tm.slice(0,5).localeCompare(b.tm.slice(0,5)))}
+function fromCompiled(list){return list.filter(x=>x&&x.id&&x.t&&x.tm).map(x=>({src:['kb','fd','gu'].includes(x.src)?x.src:'gu',k:key(String(x.id)),tm:String(x.tm),t:String(x.t),w:x.w?String(x.w):'',steps:Array.isArray(x.steps)?x.steps.map(String):null,urgent:!!x.urgent,late:!!x.late,sug:!!x.sug})).filter(x=>!x.k.includes('|')||true).sort((a,b)=>a.tm.slice(0,5).localeCompare(b.tm.slice(0,5)))}
 async function loadCompiled(d){if(!dbRef||d in compiled)return;try{const sn=await dbRef.doc('compiled/'+d).get();if(sn.exists){const v=sn.data()||{};compiled[d]=Array.isArray(v.items)?v.items:null;compiledAt[d]=v.compiledAt||''}else compiled[d]=null}catch(e){}}
 function itemsFor(js,wd){
   if(compiled[day])return fromCompiled(compiled[day]);
-  const it=[],lp=langPlan(day,wd),showD=(id,from)=>from<=day&&(!all[id]||all[id]===day);
+  const it=[],lp=langPlan(day,wd),showD=(id,from)=>from<=day&&!Object.keys(all).some(k=>k.endsWith('|'+id)&&k.split('|')[0]<day);
   const add=(src,k,tm,t,w,steps,o)=>it.push({src,k,tm,t,w,steps,...(o||{})});
   add('gu',key('gu_shower'),'07:30','Shower','Lukewarm, gentle body wash, satin cap over your hair. Body cream or oil after.',null,{sug:true});
   add('gu',key('gu_am_skin'),'07:45','Morning skincare','Finish with tinted SPF 30+.',null,{sug:true});
   lp.forEach(x=>add('kb',key('lang_'+x.id),x.tm,x.t,'',x.steps));
-  FDX.filter(x=>showD(x.id,x.from)).forEach(x=>add('fd',x.id,x.tm,x.t,x.w,null,{late:x.from<day&&!all[x.id]}));
+  FDX.filter(x=>showD(x.id,x.from)).forEach(x=>add('fd',key(x.id),x.tm,x.t,x.w,null,{late:x.from<day&&!all[key(x.id)]}));
   if(day==='2026-12-14'){
     add('gu',key('gu_x_gp'),'11:00','Book the GP: thinning band, acne, hormone and PCOS check','Bring the videos. Ask for dermatology, ferritin, vitamin D and thyroid.',null,{urgent:true,sug:true});
     add('gu',key('gu_x_buy'),'11:10','Buy hair-wash products','Ketoconazole 2% shampoo, leave-in, TRESemmé Heat Defence, plastic caps.',null,{urgent:true,sug:true});
   }
   add('fd',key('fd_review'),'11:30','Daily review: move one application forward','About 15 minutes. Check deadlines and follow-ups, then progress one application.',null,{sug:true});
-  if(showD(COURSE.id,'2026-12-14'))add('kb',COURSE.id,'12:00',COURSE.t,COURSE.w,null,{sug:true});
+  if(showD(COURSE.id,'2026-12-14'))add('kb',key(COURSE.id),'12:00',COURSE.t,COURSE.w,null,{sug:true});
   const ex=extrasFor(day,js);
   if(ex)add('gu',key('gu_hair'),'15:00',ex[0].replace(' (first reset)',''),day==='2026-12-14'?'First reset. Scalp fully dry before bed.':'Scalp fully dry before bed.',ex[1].filter(([id])=>id!=='x_gp'&&id!=='x_buy').map(([,t,w])=>t+(w?' — '+w:'')),{urgent:true,sug:true});
   add('gu',key('gu_pm_skin'),'21:45','Evening skincare','Double cleanse to remove SPF, then your prescribed treatment as directed.',null,{sug:true});
@@ -432,27 +436,33 @@ function render(){
   $('theme').textContent='Glow Up week plan: '+WEEK[js];
   const at=compiledAt[day];$('snapNote').textContent=compiled[day]?('Rebuilt from your pages'+(at?' at '+new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')+' on '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+'. Items marked “Suggested time” have no fixed time in their page, so they’re placed in a free slot.'):'Worked out from the schedules, routines and follow-up dates saved in each page. A fresh list is rebuilt from your pages every morning before 7am. Items marked “Suggested time” have no fixed time in their page, so they’re placed in a free slot.';
 }
-$('blocks').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked){all[k]=k.includes('|')?true:day}else delete all[k];persist();render()});
+$('blocks').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;mine[k]=e.target.checked;if(e.target.checked)all[k]=true;else delete all[k];persist();render()});
 $('blocks').addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.open;if(k)open[k]=e.target.open},true);
 const go=async d=>{day=d;render();await loadCompiled(d);if(day===d)render()};
 const shift=n=>{const d=parse(day);d.setDate(d.getDate()+n);go(ymd(d))};
 $('dPrev').addEventListener('click',()=>shift(-1));$('dNext').addEventListener('click',()=>shift(1));$('dNow').addEventListener('click',()=>go(todayStr()));
 render();
+/* ---- GitHub copy: load today.json, and look again at midnight, on return and every 5 minutes ---- */
+const isStatic=typeof claude==='undefined'||!claude.use;
+async function loadFile(){try{const r=await fetch('today.json',{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(v&&v.date&&Array.isArray(v.items)&&compiledAt[v.date]!==(v.compiledAt||'')){compiled[v.date]=v.items;compiledAt[v.date]=v.compiledAt||'';render()}}catch(e){}}
+if(isStatic){
+  let shown=todayStr(),looked=Date.now();
+  const look=back=>{const t=todayStr(),rolled=t!==shown;if(rolled){if(day===shown)day=t;shown=t;render()}if(rolled||back||Date.now()-looked>=300000){looked=Date.now();loadFile()}};
+  setInterval(look,15000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)look(true)});
+}
 (async()=>{try{
-  if(typeof claude==='undefined'||!claude.use){
-    try{const r=await fetch('today.json',{cache:'no-store'});if(r.ok){const v=await r.json();if(v&&v.date&&Array.isArray(v.items)){compiled[v.date]=v.items;compiledAt[v.date]=v.compiledAt||'';render()}}}catch(e){}
-    return;
-  }
+  if(isStatic){await loadFile();return}
   const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
   if(!db||!user)return;
   const id=await user.id();if(!id)return;
   dbRef=db;await loadCompiled(day);render();
   doc=db.doc('data/users/'+id+'/today');
-  const snap=await doc.get();
-  if(snap.exists){const rt=(snap.data()||{}).ticks||{};all={...rt,...all};}
+  await pull();
   $('saveNote').textContent='Ticks saved to your account.';
   if(Object.keys(all).length)persist();
   render();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull().catch(()=>{})});
 }catch(e){}})();
 }
 </script>
